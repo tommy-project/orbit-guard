@@ -1,0 +1,51 @@
+{
+  "admin": "GAFSG4RXZJVF3HJ5ZCR4ONWQTMV34MSZSKZQF3NPFQ7WKWC32YLIU66Y",
+  "agent": "GAFSG4RXZJVF3HJ5ZCR4ONWQTMV34MSZSKZQF3NPFQ7WKWC32YLIU66Y",
+  "contract": "orbit-guard",
+  "contractId": "CDDBPN6R76MVBMSXJGE7E7K5HPKKOC3UNGGCQTWAJIDJEK67AGI4Q25V",
+  "deployedAtUtc": "2026-12-13T06:25:18Z",
+  "exampleDestination": "GA7IZR66CPNAWCJYI5DIPULWPASAOPEO65URAO5UFJBGK5OCTRDKFIKX",
+  "exampleState": {
+    "lastAuditHash": "4a824ce4cc3acfdf421c121bc8daef8c0bad421a2a179a59a5f3edea72b6292f",
+    "policy": {
+      "perTxLimit": "50000000",
+      "dailyLimit": "200000000",
+      "policyHash": "2128830acb35f05c5584037c3dc433326413295ecbda6d668d4461af4fb60c9e",
+      "policyHashPreimage": "orbit-guard-policy-v2: per_tx=50000000 daily=200000000 (app defaults 5 XLM / 20 XLM)",
+      "version": 2,
+      "killSwitch": false
+    },
+    "stats": {
+      "allowed": 1,
+      "denied": 1,
+      "total": 2,
+      "totalAllowedAmount": "25000000"
+    }
+  },
+  "explorer": {
+    "adminAccount": "https://stellar.expert/explorer/testnet/account/GAFSG4RXZJVF3HJ5ZCR4ONWQTMV34MSZSKZQF3NPFQ7WKWC32YLIU66Y",
+    "contract": "https://stellar.expert/explorer/testnet/contract/CDDBPN6R76MVBMSXJGE7E7K5HPKKOC3UNGGCQTWAJIDJEK67AGI4Q25V",
+    "deployTx": "https://stellar.expert/explorer/testnet/tx/fc74a6a6bc45e1477633520f509300810e9c8d8fb10e19582f6ced404864ea50",
+    "recordDecisionAllowedTx": "https://stellar.expert/explorer/testnet/tx/068a53b948a2a91da3f1e1acd71297df0da9a55fda6612152044456f7bf45872",
+    "recordDecisionDeniedTx": "https://stellar.expert/explorer/testnet/tx/0c32b6bc3809d625f71db5ac8ef2d573b3bb769e0361e9a0ed96287f0141cd2d",
+    "setPolicyTx": "https://stellar.expert/explorer/testnet/tx/a7bf1cd6e830b3a0396bcb6d78aa15ba075d6c3d7db398f10677c1e15faceb7d",
+    "uploadWasmTx": "https://stellar.expert/explorer/testnet/tx/8fe179f4fe7d29aed3ac1b7c32fd69a2e07cb09e0b7a8176db1300acc7450a9b",
+    "setPolicySyncTx": "https://stellar.expert/explorer/testnet/tx/f862f4d8c6ce7ce7863d718a99746bf79b6f0d637afcdf877ade5b70cacaf298"
+  },
+  "network": "testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "protocolVersion": 30,
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "sorobanSdkVersion": "30.0.0",
+  "stellarCliVersion": "30.0.1",
+  "transactions": {
+    "deployTxHash": "fc74a6a6bc45e1477633520f509300810e9c8d8fb10e19582f6ced404864ea50",
+    "recordDecisionAllowedTxHash": "068a53b948a2a91da3f1e1acd71297df0da9a55fda6612152044456f7bf45872",
+    "recordDecisionDeniedTxHash": "0c32b6bc3809d625f71db5ac8ef2d573b3bb769e0361e9a0ed96287f0141cd2d",
+    "setPolicyTxHash": "a7bf1cd6e830b3a0396bcb6d78aa15ba075d6c3d7db398f10677c1e15faceb7d",
+    "uploadWasmTxHash": "8fe179f4fe7d29aed3ac1b7c32fd69a2e07cb09e0b7a8176db1300acc7450a9b",
+    "setPolicySyncTxHash": "f862f4d8c6ce7ce7863d718a99746bf79b6f0d637afcdf877ade5b70cacaf298"
+  },
+  "wasmHash": "058a91b6c8daf9a6378d60e01cc446b7b972edf7301ee813c4c165169500323d",
+  "wasmSizeBytes": 8251
+}

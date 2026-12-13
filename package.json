@@ -1,0 +1,23 @@
+{
+  "name": "orbit-guard",
+  "version": "1.0.0",
+  "description": "ORBIT GUARD - a policy firewall for AI agents that pay on Stellar",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js",
+    "setup:testnet": "node scripts/setup-testnet.mjs",
+    "demo:cli": "node scripts/demo-cli.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}
