@@ -1,0 +1,5 @@
+# soroban-sdk 30.0.0 requires Rust >= 1.91.0 (MSRV), so the default
+# 1.86 toolchain in this workspace cannot build it; use stable.
+[toolchain]
+channel = "stable"
+targets = ["wasm32v1-none"]
