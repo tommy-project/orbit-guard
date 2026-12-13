@@ -1,0 +1,7 @@
+node_modules/
+.env.local
+data/
+*.log
+contracts/target/
+contracts/.stellar/
+.DS_Store
