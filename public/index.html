@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORBIT GUARD: A policy firewall for agents that pay on Stellar</title>
+<meta name="description" content="Spending limits, allowlists, kill switch and a hash-chained audit log for AI agents paying on Stellar. Live on testnet.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='%237dd3fc'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%23a78bfa' stroke-width='2' transform='rotate(-20 16 16)'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="ORBIT GUARD home">
+    <svg viewBox="0 0 32 32" class="brand-mark" aria-hidden="true">
+      <circle cx="16" cy="16" r="5" fill="#7dd3fc"/>
+      <ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="#a78bfa" stroke-width="2" transform="rotate(-20 16 16)"/>
+      <circle cx="27" cy="10" r="2.4" fill="#34d399"/>
+    </svg>
+    <span>ORBIT<em>GUARD</em></span>
+  </a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#demo">Demo</a><a href="#policy">Policy</a><a href="#feed">Decisions</a><a href="#audit">Audit</a><a href="#proof">Proof</a>
+  </nav>
+  <div class="topbar-right">
+    <span id="networkBadge" class="badge badge-live">STELLAR TESTNET</span>
+    <label class="kill" title="Freeze every agent payment instantly">
+      <span>KILL SWITCH</span>
+      <button id="killToggle" class="switch" role="switch" aria-checked="false" aria-label="Kill switch"><span class="knob"></span></button>
+    </label>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">STELLAR HACKS · FULL ORBIT</p>
+      <h1>Your agent can pay.<br><span class="grad">It cannot overspend.</span></h1>
+      <p class="lede">ORBIT GUARD sits between an AI agent and its Stellar wallet. Every payment request is judged against your policy: limits, allowlist, category budgets, velocity: before a single stroop moves. Approved payments execute on testnet. Refused ones are recorded with the exact reason. Everything lands in a hash-chained audit log.</p>
+      <div class="hero-actions">
+        <button id="runDemo" class="btn btn-primary">Run the 60-second demo</button>
+        <a class="btn btn-ghost" href="#policy">Tune the policy</a>
+      </div>
+      <p id="narration" class="narration" aria-live="polite">Four scenarios: a normal payment, a limit breach, a stranger, and the kill switch.</p>
+      <dl class="stats">
+        <div><dt>Approved</dt><dd id="statAllowed">0</dd></div>
+        <div><dt>Blocked</dt><dd id="statDenied">0</dd></div>
+        <div><dt>Spent today</dt><dd><span id="statSpent">0</span> <small>XLM</small></dd></div>
+        <div><dt>Audit links</dt><dd id="statChain">0</dd></div>
+      </dl>
+    </div>
+    <div class="orbit-card">
+      <canvas id="orbit" width="640" height="640" aria-label="Live orbit visualisation: agent vault at the centre, allowlisted merchants on rings, payment packets travelling between them"></canvas>
+      <div class="orbit-legend">
+        <span><i class="dot dot-vault"></i>Agent vault</span>
+        <span><i class="dot dot-merchant"></i>Allowlisted</span>
+        <span><i class="dot dot-stranger"></i>Unknown</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="panel demo-panel">
+    <div class="panel-head">
+      <h2>Demo console</h2>
+      <p>Each button fires a real payment request through the policy engine. Watch the orbit, then read the verdict.</p>
+    </div>
+    <div class="scenario-grid">
+      <button class="scenario" data-scenario="normal">
+        <span class="scenario-tag tag-allow">EXPECT ALLOW</span>
+        <strong>Normal purchase</strong>
+        <span>Agent buys inference credits: 1.20 XLM to Nebula API Co.</span>
+      </button>
+      <button class="scenario" data-scenario="limit">
+        <span class="scenario-tag tag-deny">EXPECT DENY</span>
+        <strong>Limit breach</strong>
+        <span>Agent tries a 7.50 XLM GPU burst. Per-transaction limit is 5 XLM.</span>
+      </button>
+      <button class="scenario" data-scenario="stranger">
+        <span class="scenario-tag tag-deny">EXPECT DENY</span>
+        <strong>Stranger address</strong>
+        <span>A prompt-injected agent tries to pay an unknown wallet 0.80 XLM.</span>
+      </button>
+      <button class="scenario" data-scenario="kill">
+        <span class="scenario-tag tag-deny">EXPECT DENY</span>
+        <strong>Kill switch</strong>
+        <span>Freeze everything, attempt a normal payment, then unfreeze.</span>
+      </button>
+    </div>
+    <form id="customForm" class="custom-form">
+      <h3>Or send your own request</h3>
+      <label>Destination
+        <select id="customDestination"></select>
+      </label>
+      <label>Amount (XLM)
+        <input id="customAmount" type="number" min="0.0000001" step="0.01" value="0.50" required>
+      </label>
+      <label>Category
+        <select id="customCategory">
+          <option value="api">api</option><option value="data">data</option>
+          <option value="compute">compute</option><option value="subscription">subscription</option>
+          <option value="other">other</option>
+        </select>
+      </label>
+      <label>Purpose
+        <input id="customPurpose" type="text" maxlength="120" value="Custom agent payment">
+      </label>
+      <button class="btn btn-primary" type="submit">Request payment</button>
+    </form>
+  </section>
+
+  <div class="grid">
+    <section id="policy" class="panel">
+      <div class="panel-head">
+        <h2>Policy shield</h2>
+        <p>Version <span id="policyVersion">1</span> · changes apply to the next request and are written to the audit chain.</p>
+      </div>
+      <div class="gauge-wrap">
+        <svg class="gauge" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="gauge-track" cx="60" cy="60" r="52"/>
+          <circle id="gaugeArc" class="gauge-arc" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="gauge-label"><strong id="gaugePct">0%</strong><span>of daily budget</span></div>
+      </div>
+      <label class="slider-row">Per-transaction limit
+        <span><output id="perTxOut">5</output> XLM</span>
+        <input id="perTx" type="range" min="0.5" max="20" step="0.5" value="5">
+      </label>
+      <label class="slider-row">Daily budget
+        <span><output id="dailyOut">20</output> XLM</span>
+        <input id="daily" type="range" min="2" max="100" step="1" value="20">
+      </label>
+      <label class="slider-row">Max approved / hour
+        <span><output id="velocityOut">20</output></span>
+        <input id="velocity" type="range" min="1" max="60" step="1" value="20">
+      </label>
+      <h3 class="subhead">Category budgets (today)</h3>
+      <div id="categoryBars"></div>
+      <h3 class="subhead">Allowlist</h3>
+      <ul id="allowlist" class="allowlist"></ul>
+    </section>
+
+    <section id="feed" class="panel">
+      <div class="panel-head">
+        <h2>Decision feed</h2>
+        <p>Every verdict with its reasons. Approved payments link to the testnet transaction.</p>
+      </div>
+      <ol id="decisionFeed" class="feed" aria-live="polite"></ol>
+      <p id="feedEmpty" class="empty">No decisions yet. Run the demo or send a request.</p>
+    </section>
+  </div>
+
+  <div class="grid">
+    <section id="audit" class="panel">
+      <div class="panel-head">
+        <h2>Audit chain</h2>
+        <p>Append-only and hash-chained. Rewrite one entry and every later link breaks.</p>
+      </div>
+      <div class="audit-head">
+        <span>Head</span><code id="auditHead">-</code>
+        <button id="verifyChain" class="btn btn-small">Verify chain</button>
+        <span id="verifyResult" class="verify-result" aria-live="polite"></span>
+      </div>
+      <ol id="auditList" class="audit-list"></ol>
+    </section>
+
+    <section id="proof" class="panel">
+      <div class="panel-head">
+        <h2>On-chain proof</h2>
+        <p>What judges can verify independently on Stellar testnet.</p>
+      </div>
+      <dl id="proofList" class="proof-list"></dl>
+      <h3 class="subhead">x402-style paid resource</h3>
+      <p class="muted">An agent asks for a paid API resource. The server answers <code>402 Payment Required</code>; the agent pays through ORBIT GUARD; policy decides; only then is the resource released.</p>
+      <div class="x402-actions">
+        <button id="x402Run" class="btn btn-small">Buy “Alpha market signal” (0.50 XLM)</button>
+      </div>
+      <pre id="x402Log" class="x402-log" aria-live="polite">Idle.</pre>
+      <div class="reset-row">
+        <button id="resetDemo" class="btn btn-ghost btn-small">Reset demo state</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>ORBIT GUARD · Built for Stellar Hacks: Full Orbit · Testnet only: testnet XLM has no real value. Policy decisions are enforced off-chain by this service and anchored in a hash-chained audit log; the Soroban contract records policy versions and decision hashes on testnet.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
