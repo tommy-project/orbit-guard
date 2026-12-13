@@ -1,0 +1,19 @@
+{
+  "network": "testnet",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "createdAt": "2026-12-13T06:07:14.648Z",
+  "accounts": {
+    "ORBIT_VAULT": {
+      "label": "Agent Vault",
+      "address": "GAPL5MRRAULYPTDJBRBXFYFQMOJZQF2CBCMGTNQYFMJIE6KBK54TK3JO"
+    },
+    "MERCHANT_API": {
+      "label": "Nebula API Co.",
+      "address": "GDE6PET23RNXYJIQTPTIB25NMMDB44IXHCAVD5QEIRXU5F5BT5ZMBVUA"
+    },
+    "MERCHANT_DATA": {
+      "label": "Pulsar Data Market",
+      "address": "GCQUXCP6V56FZH53TATI33GKX4W7M3FQ4OHFUX6BSKUE5I5EKBUYDJOK"
+    }
+  }
+}
